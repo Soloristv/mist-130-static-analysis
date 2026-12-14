@@ -19,5 +19,5 @@ Thumbs.db
 desktop.ini
 .DS_Store
 
-# never publish - holds the literals sanitize.py rewrites
+# local only - holds the literals sanitize.py rewrites, never commit
 secrets.txt

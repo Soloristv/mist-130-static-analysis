@@ -111,8 +111,8 @@ def main() -> None:
         )
         print(f"scrubbed evidence/{name}")
 
-    # Every Markdown document under the tree, except UPLOAD.md's shell examples
-    # (they use $env:USERNAME, not literals, so they are safe to scrub too).
+    # Every Markdown document under the tree. Shell examples use $env:USERNAME
+    # rather than literals, so scrubbing them is harmless.
     for path in sorted(HERE.rglob("*.md")):
         if path.name == "full-report.md":
             continue  # already written above

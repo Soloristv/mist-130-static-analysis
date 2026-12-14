@@ -18,8 +18,7 @@ Two questions were asked and two answers are given:
 | **Date** | 2026-12-14 |
 
 **Latest: [1.3.2 addendum](report/v1.3.2-addendum.md)** — re-assessment of the 1.3.2 install.
-Rating unchanged (S4). See [CHANGELOG.md](CHANGELOG.md) for the delta and [RELEASE.md](RELEASE.md)
-for release notes.
+Rating unchanged (S4). See [CHANGELOG.md](CHANGELOG.md) for the delta.
 
 ---
 
