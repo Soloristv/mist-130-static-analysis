@@ -1,0 +1,216 @@
+===== module
+  exports: qADEsxG
+  import kernel32.dll: GetModuleHandleA
+  import WS2_32.dll: send
+  import CRYPT32.dll: CertCreateCertificateChainEngine
+  import WLDAP32.dll: ord301
+  import Normaliz.dll: IdnToUnicode
+  import USER32.dll: EnumWindows
+  import COMDLG32.dll: GetSaveFileNameW
+  import ADVAPI32.dll: CryptImportKey
+  import SHELL32.dll: ShellExecuteW
+  import ole32.dll: CoTaskMemFree
+  import MSVCP140.dll: ??Bios_base@std@@QEBA_NXZ
+  import MSVCP140_ATOMIC_WAIT.dll: __std_atomic_notify_all_direct
+  import bcrypt.dll: BCryptSetProperty
+  import WINHTTP.dll: WinHttpWebSocketSend
+  import D3DCOMPILER_47.dll: D3DCompile
+  import IMM32.dll: ImmGetContext
+  import VCRUNTIME140_1.dll: __CxxFrameHandler4
+  import VCRUNTIME140.dll: __std_exception_destroy
+  import api-ms-win-crt-math-l1-1-0.dll: cosh
+  import api-ms-win-crt-runtime-l1-1-0.dll: terminate
+  import api-ms-win-crt-heap-l1-1-0.dll: malloc
+  import api-ms-win-crt-stdio-l1-1-0.dll: _lseeki64
+  import api-ms-win-crt-string-l1-1-0.dll: strspn
+  import api-ms-win-crt-filesystem-l1-1-0.dll: _lock_file
+  import api-ms-win-crt-convert-l1-1-0.dll: wcstombs
+  import api-ms-win-crt-locale-l1-1-0.dll: ___lc_codepage_func
+  import api-ms-win-crt-time-l1-1-0.dll: strftime
+  import api-ms-win-crt-utility-l1-1-0.dll: qsort
+  ## antidebug
+       1 themida
+       1 upx
+  ## identity
+       1 Mist
+  ## net_api
+       1 WINHTTP
+       1 WinHttp
+  ## crypto
+       1 bcrypt
+       1 BCrypt
+===== rpb
+  exports: run
+  import kernel32.dll: GetModuleHandleA
+  import bcrypt.dll: BCryptHash
+  import CRYPT32.dll: CryptUnprotectData
+  import WINHTTP.dll: WinHttpQueryDataAvailable
+  import ntdll.dll: RtlPcToFileHeader
+  import api-ms-win-core-profile-l1-1-0.dll: QueryPerformanceFrequency
+  import api-ms-win-core-libraryloader-l1-2-0.dll: GetModuleFileNameW
+  import api-ms-win-core-processenvironment-l1-1-0.dll: GetCommandLineA
+  import api-ms-win-core-file-l1-1-0.dll: ReadFile
+  import api-ms-win-core-synch-l1-1-0.dll: AcquireSRWLockShared
+  import api-ms-win-core-sysinfo-l1-1-0.dll: GetSystemTimeAsFileTime
+  import api-ms-win-core-file-l2-1-0.dll: MoveFileExW
+  import api-ms-win-core-debug-l1-1-0.dll: IsDebuggerPresent
+  import api-ms-win-core-handle-l1-1-0.dll: CloseHandle
+  import api-ms-win-core-processthreads-l1-1-0.dll: TlsSetValue
+  import api-ms-win-core-processthreads-l1-1-1.dll: GetThreadContext
+  import api-ms-win-core-memory-l1-1-0.dll: VirtualFree
+  import api-ms-win-core-errorhandling-l1-1-0.dll: SetLastError
+  import api-ms-win-core-errorhandling-l1-1-2.dll: RaiseFailFastException
+  import api-ms-win-core-namedpipe-l1-1-0.dll: PeekNamedPipe
+  import api-ms-win-core-heap-l1-1-0.dll: HeapAlloc
+  import api-ms-win-core-synch-l1-2-0.dll: Sleep
+  import api-ms-win-core-sysinfo-l1-2-0.dll: GetSystemTimePreciseAsFileTime
+  import api-ms-win-core-memory-l1-1-1.dll: VirtualUnlock
+  import api-ms-win-core-realtime-l1-1-0.dll: QueryUnbiasedInterruptTime
+  import api-ms-win-core-heap-l2-1-0.dll: LocalFree
+  import api-ms-win-core-string-l1-1-0.dll: MultiByteToWideChar
+  import api-ms-win-core-libraryloader-l1-2-1.dll: FindResourceW
+  import api-ms-win-core-errorhandling-l1-1-1.dll: RemoveVectoredExceptionHandler
+  import api-ms-win-core-interlocked-l1-1-0.dll: InitializeSListHead
+  import api-ms-win-core-util-l1-1-0.dll: EncodePointer
+  import api-ms-win-core-fibers-l1-1-0.dll: FlsAlloc
+  import api-ms-win-core-localization-l1-2-0.dll: LCMapStringW
+  import api-ms-win-core-console-l1-1-0.dll: GetConsoleOutputCP
+  ## ipv4
+       2 0.0.0.0
+  ## antidebug
+       3 VMp
+       3 PEB
+       2 UPx
+       2 PEb
+       2 upx
+       1 themida
+       1 UPX
+       1 uPx
+       1 upX
+       1 peB
+       1 VMP
+       1 uPX
+       1 IsDebuggerPresent
+  ## identity
+       3 Mist
+       1 MiSt
+  ## net_api
+       1 WINHTTP
+       1 WinHttp
+  ## crypto
+       2 AeS
+       1 aes
+       1 AES
+       1 AEs
+       1 bcrypt
+       1 BCrypt
+===== rpb_bak
+  exports: run
+  import ntdll.dll: NtTerminateProcess, RtlCaptureContext, RtlFreeHeap, RtlLookupFunctionEntry, RtlPcToFileHeader, RtlUnwindEx, RtlVirtualUnwind
+  import KERNEL32.dll: AcquireSRWLockExclusive, CloseHandle, CreateFileW, DeleteCriticalSection, EncodePointer, EnterCriticalSection, ExitProcess, FindClose, FindFirstFileExW, FindNextFileW, FlsAlloc, FlsFree, FlsGetValue, FlsSetValue, FlushFileBuffers, FreeEnvironmentStringsW, FreeLibrary, GetACP, GetCPInfo, GetCommandLineA, GetCommandLineW, GetConsoleMode, GetConsoleOutputCP, GetCurrentProcess, GetCurrentProcessId, GetCurrentThreadId, GetEnvironmentStringsW, GetFileType, GetLastError, GetModuleFileNameW, GetModuleHandleExW, GetModuleHandleW, GetOEMCP, GetProcAddress, GetProcessHeap, GetStartupInfoW, GetStdHandle, GetStringTypeW, GetSystemTimeAsFileTime, HeapAlloc, HeapFree, HeapReAlloc, HeapSize, InitializeCriticalSectionEx, InitializeSListHead, InterlockedFlushSList, IsDebuggerPresent, IsProcessorFeaturePresent, IsValidCodePage, LCMapStringW, LeaveCriticalSection, LoadLibraryExW, MultiByteToWideChar, QueryPerformanceCounter, QueryPerformanceFrequency, RaiseException, ReleaseSRWLockExclusive, SetFilePointerEx, SetLastError, SetStdHandle
+  import USER32.dll: MessageBeep
+  ## url
+       2 http://ocsp.digicert.com0A
+       2 http://cacerts.digicert.com/DigiCertTrustedRootG4.crt0C
+       2 http://crl3.digicert.com/DigiCertTrustedRootG4.crl0
+       1 http://www.digicert.com/CPS0
+       1 http://crl3.digicert.com/DigiCertTrustedG4CodeSigningRSA4096SHA3842021CA1.crl0S
+       1 http://crl4.digicert.com/DigiCertTrustedG4CodeSigningRSA4096SHA3842021CA1.crl0
+       1 http://ocsp.digicert.com0\
+       1 http://cacerts.digicert.com/DigiCertTrustedG4CodeSigningRSA4096SHA3842021CA1.crt0
+       1 http://ocsp.digicert.com0]
+       1 http://cacerts.digicert.com/DigiCertTrustedG4TimeStampingRSA4096SHA2562025CA1.crt0_
+       1 http://crl3.digicert.com/DigiCertTrustedG4TimeStampingRSA4096SHA2562025CA1.crl0
+       1 http://ocsp.digicert.com0C
+       1 http://cacerts.digicert.com/DigiCertAssuredIDRootCA.crt0E
+       1 http://crl3.digicert.com/DigiCertAssuredIDRootCA.crl0
+  ## inject
+       1 GetProcAddress
+       1 LoadLibrary
+  ## persist
+       1 Startup
+  ## antidebug
+       1 IsDebuggerPresent
+  ## crypto
+       6 SHA256
+===== crash
+  exports: aws_lc_0_47_0_jent_entropy_collector_alloc, aws_lc_0_47_0_jent_entropy_collector_free, aws_lc_0_47_0_jent_entropy_init, aws_lc_0_47_0_jent_entropy_init_ex, aws_lc_0_47_0_jent_entropy_switch_notime_impl, aws_lc_0_47_0_jent_read_entropy, aws_lc_0_47_0_jent_read_entropy_safe, aws_lc_0_47_0_jent_set_fips_failure_callback, aws_lc_0_47_0_jent_version
+  import kernel32.dll: GetModuleHandleA
+  import advapi32.dll: RegOpenKeyExW
+  import bcryptprimitives.dll: ProcessPrng
+  import ntdll.dll: NtWriteFile
+  import api-ms-win-core-synch-l1-2-0.dll: WakeByAddressSingle
+  import crypt32.dll: CertGetEnhancedKeyUsage
+  import ws2_32.dll: getaddrinfo
+  import dbghelp.dll: MiniDumpWriteDump
+  import VCRUNTIME140.dll: memcmp
+  import api-ms-win-crt-math-l1-1-0.dll: __setusermatherr
+  import api-ms-win-crt-string-l1-1-0.dll: strcmp
+  import api-ms-win-crt-runtime-l1-1-0.dll: _get_initial_narrow_environment
+  import api-ms-win-crt-convert-l1-1-0.dll: strtol
+  import api-ms-win-crt-environment-l1-1-0.dll: getenv
+  import api-ms-win-crt-stdio-l1-1-0.dll: ferror
+  import api-ms-win-crt-heap-l1-1-0.dll: malloc
+  import api-ms-win-crt-utility-l1-1-0.dll: bsearch
+  import api-ms-win-crt-locale-l1-1-0.dll: _configthreadlocale
+  ## ipv4
+       1 6.0.0.0
+  ## antidebug
+       1 themida
+  ## identity
+       1 Mist
+       1 getmist
+  ## crypto
+       1 AES
+       1 bcrypt
+===== decomp
+  import kernel32.dll: GetModuleHandleA
+  import ws2_32.dll: freeaddrinfo
+  import api-ms-win-core-synch-l1-2-0.dll: WaitOnAddress
+  import ntdll.dll: NtDeviceIoControlFile
+  import advapi32.dll: AdjustTokenPrivileges
+  import bcryptprimitives.dll: ProcessPrng
+  import VCRUNTIME140.dll: memset
+  import VCRUNTIME140_1.dll: __CxxFrameHandler4
+  import api-ms-win-crt-math-l1-1-0.dll: floor
+  import api-ms-win-crt-runtime-l1-1-0.dll: exit
+  import api-ms-win-crt-stdio-l1-1-0.dll: __acrt_iob_func
+  import api-ms-win-crt-heap-l1-1-0.dll: _set_new_mode
+  import api-ms-win-crt-convert-l1-1-0.dll: strtol
+  import api-ms-win-crt-locale-l1-1-0.dll: _configthreadlocale
+  ## antidebug
+       1 themida
+       1 uPx
+  ## crypto
+       1 AES
+       1 bcrypt
+===== mist
+  exports: aws_lc_0_47_0_jent_entropy_collector_alloc, aws_lc_0_47_0_jent_entropy_collector_free, aws_lc_0_47_0_jent_entropy_init, aws_lc_0_47_0_jent_entropy_init_ex, aws_lc_0_47_0_jent_entropy_switch_notime_impl, aws_lc_0_47_0_jent_read_entropy, aws_lc_0_47_0_jent_read_entropy_safe, aws_lc_0_47_0_jent_set_fips_failure_callback, aws_lc_0_47_0_jent_version
+  import kernel32.dll: GetModuleHandleA
+  import advapi32.dll: RegQueryValueExW
+  import oleaut32.dll: SysFreeString
+  import bcryptprimitives.dll: ProcessPrng
+  import ntdll.dll: NtCreateFile
+  import user32.dll: CheckMenuItem
+  import ole32.dll: CoTaskMemAlloc
+  import api-ms-win-core-synch-l1-2-0.dll: WaitOnAddress
+  import gdi32.dll: SelectObject
+  import dwmapi.dll: DwmEnableBlurBehindWindow
+  import comctl32.dll: SetWindowSubclass
+  import shlwapi.dll: SHCreateMemStream
+  import shell32.dll: SHOpenFolderAndSelectItems
+  import psapi.dll: GetProcessMemoryInfo
+  import crypt32.dll: CertVerifyTimeValidity
+  import version.dll: GetFileVersionInfoSizeW
+  import api-ms-win-core-winrt-l1-1-0.dll: RoGetActivationFactory
+  import bcrypt.dll: BCryptGenRandom
+  import ws2_32.dll: getaddrinfo
+  import api-ms-win-crt-math-l1-1-0.dll: pow
+  import api-ms-win-crt-string-l1-1-0.dll: strlen
+  import api-ms-win-crt-runtime-l1-1-0.dll: _initialize_narrow_environment
+  import api-ms-win-crt-convert-l1-1-0.dll: strtol
+  import api-ms-win-crt-environment-l1-1-0.dll: getenv
+  import api-ms-win-crt-stdio-l1-1-0.dll: __p__commode
+  import api-ms-win-crt-heap-l1-1-0.dll: calloc
+  import api-ms-win-crt-utility-l1-1-0.dll: bsearch
+  import api-ms-win-crt-locale-l1-1-0.dll: _configthreadlocale

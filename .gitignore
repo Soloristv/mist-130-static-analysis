@@ -1,0 +1,23 @@
+# analysis scratch
+__pycache__/
+*.pyc
+out/
+*.strings.json
+*.info.json
+.targets.log
+
+# large string dumps are not published - regenerate with evidence/scripts
+rpbbak.strings.json
+rpb.strings.json
+module.strings.json
+mist.exe.strings.json
+
+# editor / OS noise
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# never publish - holds the literals sanitize.py rewrites
+secrets.txt

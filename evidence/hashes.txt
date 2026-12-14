@@ -1,0 +1,89 @@
+# Artifact hashes — Mist 1.3.0
+
+All values are SHA-256, computed locally with `Get-FileHash`. Paths are relative to
+`<LOCALAPPDATA>\Mist\` unless marked OFFICIAL.
+
+No Authenticode signature exists on any Mist binary — `Get-AuthenticodeSignature` returns
+`NotSigned` with an empty signer certificate for all four checked. Verification of the installed
+tree therefore rests entirely on the Ed25519 signature over `Internal\updates\installed.mistinstall`.
+
+## Mist binaries
+
+| File | Size (bytes) | SHA-256 |
+| --- | --- | --- |
+| `mist.exe` | 24,487,952 | `4592197744E46E24938B56977F88FEADAA1278BB7C91BD0CA274246572EA0560` |
+| `MistCrashHandler.exe` | 6,116,368 | `AE839798309094EB8203089664131A93C5C19743B6AD137B096C18C211CC22E0` |
+| `Internal\bin\MistDecompiler.exe` | 8,131,092 | `D340985906F0BAEF13A50276DF10DA0D68F33363552DF055FCBEF6ED2E726495` |
+| `Internal\bin\lsp\lsp.exe` | 36,101,120 | `718245FCB21015349BDCD9F4C13723B7CBEC44E6C62BEABE3213DDF67E79DDF3` |
+| `Internal\bin\RobloxPlayerBeta.dll` | 59,383,312 | `58577DD2ACD3F6EE56CFF2556687B4299670EABD5C4A813BE44E6C826CD6ED3E` |
+| `Internal\roblox\version-70bb79661b974de9\RobloxPlayerBeta.dll` | 59,383,312 | `58577DD2ACD3F6EE56CFF2556687B4299670EABD5C4A813BE44E6C826CD6ED3E` |
+| `Internal\roblox\version-70bb79661b974de9\Mist-Module-6e1136cc5e3b0118.dll` | 9,414,672 | `78E093C0BC59CF0F7F10C4E340CAAF054372A279505E378D39D53D3E79479BD5` |
+
+### The top two are identical
+
+`Internal\bin\RobloxPlayerBeta.dll` and the copy inside the Roblox version directory are the same
+file — the app stages it in `bin\` and drops it into the client directory on launch. Both are the
+Themida-packed replacement, not the original.
+
+### Neither the module nor the replacement DLL appears in the signed manifest
+
+`Internal\updates\installed.mistinstall` pins 10 files. `RobloxPlayerBeta.dll` and
+`Mist-Module-*.dll` are not among them. They are downloaded at runtime.
+
+## Vendored Roblox client files (unmodified)
+
+| File | Size (bytes) | SHA-256 |
+| --- | --- | --- |
+| `Internal\roblox\version-70bb79661b974de9\RobloxPlayerBeta.exe` | 148,552,656 | `1D4F73353F256752C09C3E160E6734A24BBAB94300E9327B30D65FBBB9725699` |
+| `Internal\roblox\version-70bb79661b974de9\RobloxPlayerBeta.dll.bak` | 18,135,536 | `CBD42B85E4CA5EF3D9D621028D16410151B48C5CEC0D6A46634E43872DBE5BAC` |
+| `Internal\roblox\version-70bb79661b974de9\RobloxCrashHandler.exe` | 13,734,352 | `CA3BDDE40AF67E9A9763AF20AC2664742EEA363A0E85280EDA1B27D2153ABB36` |
+
+## Independent official copies (for comparison)
+
+Taken from a separate, unmodified Roblox installation at
+`<APPDATA>\Froststrap\Versions\version-70bb79661b974de9\`:
+
+| File | Size (bytes) | SHA-256 |
+| --- | --- | --- |
+| `RobloxPlayerBeta.exe` | 148,552,656 | `1D4F73353F256752C09C3E160E6734A24BBAB94300E9327B30D65FBBB9725699` |
+| `RobloxPlayerBeta.dll` | 18,135,536 | `CBD42B85E4CA5EF3D9D621028D16410151B48C5CEC0D6A46634E43872DBE5BAC` |
+| `RobloxCrashHandler.exe` | 13,734,352 | `CA3BDDE40AF67E9A9763AF20AC2664742EEA363A0E85280EDA1B27D2153ABB36` |
+
+**All three match byte-for-byte.** Mist ships a genuine Roblox client, unmodified, except for the
+DLL swap described above. `RobloxPlayerBeta.dll.bak` is that original, renamed aside before
+replacement — which is also why its hash matches the official DLL while the file now sitting at
+`RobloxPlayerBeta.dll` does not.
+
+## Installer and uninstaller
+
+Both **could not be hashed**. Every read returns `ERROR_VIRUS_INFECTED` from Microsoft Defender's
+filesystem filter.
+
+| File | Size (bytes) | SHA-256 |
+| --- | --- | --- |
+| `Mist_1.3.0_x64-setup.exe` | 5,102,608 | *unavailable — blocked* |
+| `Uninstall Mist.exe` | 5,102,608 | *unavailable — blocked* |
+
+Note the identical size: the uninstaller is a copy of the installer. Both are quarantined by
+policy; the detection record is ThreatID `2147965211`, `Trojan:Win32/Ravartar!rfn`.
+
+## Quarantined
+
+| File | State |
+| --- | --- |
+| `Internal\bin\boot.exe` | Quarantined. Absent from disk. Hash unknown. |
+
+## Reproducing these values
+
+```powershell
+$m = "$env:LOCALAPPDATA\Mist"
+Get-FileHash "$m\mist.exe" -Algorithm SHA256
+Get-AuthenticodeSignature "$m\mist.exe" | Select-Object Status, SignerCertificate
+Get-MpThreatDetection | Where-Object ThreatID -eq 2147965211
+```
+
+## Why hashes and not just names
+
+A hash is the only claim in this document that a reader can check independently, without trusting
+the author or having the file. If a build at these hashes is circulating, it is the build described
+here. If yours differs, the analysis does not apply to it — run the checks again on your copy.
