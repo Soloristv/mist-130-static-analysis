@@ -82,6 +82,76 @@ Get-AuthenticodeSignature "$m\mist.exe" | Select-Object Status, SignerCertificat
 Get-MpThreatDetection | Where-Object ThreatID -eq 2147965211
 ```
 
+## 1.3.2 install
+
+Installed 2026-12-14 23:11 from `Mist_1.3.2_x64-setup.exe`. All ten manifest files hash-match
+`Internal\updates\installed.mistinstall` (`version=1.3.2`, `issued=1797268379`).
+
+| File | Size (bytes) | SHA-256 |
+| --- | --- | --- |
+| `mist.exe` | 24,119,312 | `4767098fdf8993c17ff4835d52246fd7b8636b832e164e9b0ba79997d8a00cf2` |
+| `MistCrashHandler.exe` | 6,056,976 | `e09bc91f2cb45acba68a981194685fbf014e10a91a8f074a5d77001d6dde5fad` |
+| `Internal\bin\MistDecompiler.exe` | 7,694,868 | `ff9f3469840ecae583f60325d64d1acbd9e326a76741c71970a172749efc89f1` |
+| `Internal\bin\lsp\lsp.exe` | 36,101,120 | `c7268a263cc3e7996d0be193ead33f697717d6de9e1ab999ec5118d19783241c` |
+| `Internal\bin\lsp\lsp.manifest.json` | 288 | `29d184466a6035dc844788265e7898b934f87b31d4c30ce2e95f85e5ceba65f9` |
+| `Internal\bin\MistDecompiler.LICENSE.txt` | 1,106 | `d4b5fdbba82c029a6a843484061bda8eece52c67e57489bf83be0cc1286edf5f` |
+| `msvcp140.dll` | 557,728 | `0f885b509a685d2bbfa652fed26b5fb31d88fbdab0a978c641d1c7b8aa460aa9` |
+| `msvcp140_atomic_wait.dll` | 50,304 | `640b2aefced484d0368eea5bdd06addd0658a3a70a49256e560d6923b404a479` |
+| `vcruntime140.dll` | 124,544 | `d5e4d9a3e835fa679450145d6a7d94e36573a509317111904d9b3712c30d9066` |
+| `vcruntime140_1.dll` | 49,792 | `1f2d41c4aa5db0bc33ebf7b66d72943a817d7ce6cbe880502a9403823633093f` |
+
+### 1.3.2 installer — readable, unsigned
+
+| File | Size (bytes) | SHA-256 | Authenticode |
+| --- | --- | --- | --- |
+| `Mist_1.3.2_x64-setup.exe` | 5,534,736 | `789E0BAE1D4D0954FD0DC573DB93A27A4179AF120F76540A87C14850C6FADA99` | `NotSigned` |
+
+Version resource: `InternalName boot.exe`, `OriginalFilename boot.exe`, `ProductName Mist`,
+`FileVersion 1.3.2.0`, `CompanyName Mist`. **This is the same file as the `boot.exe` that
+Defender quarantined in 1.3.0** — the stage-0 bootstrapper and the installer are one binary.
+The `Uninstall Mist.exe` in the app directory is the same size (5,534,736), i.e. a copy.
+
+PE layout: 13 sections, `.themida` virtual-only (raw 0), `.boot` 4,205,568 bytes at entropy
+7.958, entry `0x8ee058`, timestamp `2039-06-09` (randomised).
+
+### Incomplete 1.3.2 payload
+
+| File | Size (bytes) | SHA-256 |
+| --- | --- | --- |
+| `Internal\bin\RobloxPlayerBeta.dll.dca4ee085f32fbf8.partial` | 27,180,682 | `4a9f9f0ee4f0e2bfecadaad2ecc93cae61dcd96f9e6dd7a4881e40cceaa3b5be` |
+
+Starts with `MZ`. 45.8% of the 59,383,312-byte target. **Its prefix does not match the DLL
+already on disk:**
+
+| Compared | First 27,180,682 bytes |
+| --- | --- |
+| `.partial` | `4a9f9f0ee4f0e2bfecadaad2ecc93cae61dcd96f9e6dd7a4881e40cceaa3b5be` |
+| installed `Internal\bin\RobloxPlayerBeta.dll` | `673ccb04b459a67ed2546f94b7a77728f0fdbb18a021aa66807ed1cc9ec31688` |
+
+So 1.3.2 ships a different `RobloxPlayerBeta.dll` than the one present, and the download did
+not complete. The installed file is still the 1.3.0 build:
+
+| File | Size (bytes) | SHA-256 |
+| --- | --- | --- |
+| `Internal\bin\RobloxPlayerBeta.dll` | 59,383,312 | `58577DD2ACD3F6EE56CFF2556687B4299670EABD5C4A813BE44E6C826CD6ED3E` |
+| `Internal\roblox\version-70bb79661b974de9\Mist-Module-6e1136cc5e3b0118.dll` | 9,414,672 | `78E093C0BC59CF0F7F10C4E340CAAF054372A279505E378D39D53D3E79479BD5` |
+
+Both are unchanged from 1.3.0. The vendored Roblox files are likewise unchanged and still
+byte-identical to the official client.
+
+### PE timestamps — randomised in 1.3.2
+
+| Binary | 1.3.0 | 1.3.2 |
+| --- | --- | --- |
+| `mist.exe` | 2026-12-12 | 2014-07-23 |
+| `MistCrashHandler.exe` | 2026-12-12 | 2093-04-03 |
+| `MistDecompiler.exe` | 2026-12-12 | 2065-06-17 |
+| installer | — | 2039-06-09 |
+
+A 2093 build date is not a build date. This is deliberate timestamp randomisation.
+
+---
+
 ## Why hashes and not just names
 
 A hash is the only claim in this document that a reader can check independently, without trusting

@@ -117,6 +117,34 @@ vendor rather than a constraint imposed on them.
 
 ---
 
+## Re-score — 1.3.2
+
+Re-ran the checklist against the 1.3.2 install. Rating unchanged: **S4 — Caution**.
+
+| Check | 1.3.0 | 1.3.2 | Why |
+| --- | --- | --- | --- |
+| A1–A4 provenance | PASS | PASS | own formats, attributed OSS, no peer overlap, vendored Roblox files byte-identical |
+| B1 installed files match signed manifest | PASS | PASS | all 10 files match the 1.3.2 manifest |
+| B2 every executing binary hash-pinned | FAIL | FAIL | `.partial` shows the unpinned download in flight — 27 MB of 59 MB, prefix `4a9f9f0e…` ≠ installed `673ccb04…` |
+| B3 Authenticode | FAIL | FAIL | `NotSigned` on installer and all app binaries |
+| B4 updater verifies before replacing code | PASS | PASS | Ed25519 manifest + per-file sha256 |
+| C1–C4 no credential access / no hooks / no persistence / declared hosts | PASS | PASS | re-verified after reinstall |
+| C5 account-file access in scope | FAIL | FAIL | unchanged |
+| C6 non-static secret on powerful interface | FAIL | **FAIL (worse)** | same 64-hex token survived the reinstall |
+| D1 statically inspectable | FAIL | **FAIL (worse)** | still Themida; timestamps now randomised |
+| D2 stage-0 loader available | FAIL | **PASS** | the 1.3.2 installer *is* `boot.exe` and is readable |
+| D3 prior version auditable | PASS | PASS | 1.0.8 baseline stands |
+
+**Net:** D2 flipped to PASS, C6 and D1 got worse. The six gaps that put it at S4 are unchanged
+in number and unchanged in kind. Verdict: **S4 — Caution**.
+
+**Still required to reach S3** — neither was done in 1.3.2:
+
+1. Pin sha256 for the runtime-downloaded DLLs in the signed manifest.
+2. Rotate the MCP token per launch instead of persisting one static value.
+
+---
+
 ## Using this framework elsewhere
 
 Copy the checklist, swap the evidence column, keep the rules. The failure mode this framework

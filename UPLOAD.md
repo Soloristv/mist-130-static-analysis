@@ -126,15 +126,18 @@ an explicit statement of what could not be determined. Don't add editorial on to
 mist-github/
 ├── README.md                  ← the post. This is what people read.
 ├── SAFETY-RATING.md           ← the S1–S5 tiers + the 17-check scoring sheet
+├── CHANGELOG.md               ← assessment history, newest first
+├── RELEASE.md                 ← release-note text, ready to paste
 ├── UPLOAD.md                  ← this file (delete before publishing if you like)
 ├── LICENSE                    ← MIT (scripts) / CC BY 4.0 (text)
 ├── .gitignore
 ├── sanitize.py                ← re-run after any edit to the source report
 ├── secrets.txt                ← gitignored; holds the literals sanitize.py scrubs
 ├── report/
-│   └── full-report.md         ← the deep version, redacted
+│   ├── full-report.md         ← the 1.3.0 deep version, redacted
+│   └── v1.3.2-addendum.md     ← the 1.3.2 re-assessment
 └── evidence/
-    ├── hashes.txt             ← every artifact hash referenced
+    ├── hashes.txt             ← every artifact hash, both versions
     ├── pe-summary.json        ← raw PE section/entropy dump
     ├── strings-triage.txt     ← exports, imports, categorised strings
     └── scripts/               ← the seven read-only analysis scripts

@@ -1,7 +1,7 @@
-# Mist 1.3.0 — static security assessment
+# Mist — static security assessment
 
 A read-only analysis of the Windows desktop app **Mist** (`getmist.lol`), a Roblox script
-executor/"IDE" distributed via `Mist_1.3.0_x64-setup.exe`.
+executor/"IDE" distributed as `Mist_<version>_x64-setup.exe`. Covers **1.3.0** and **1.3.2**.
 
 Two questions were asked and two answers are given:
 
@@ -10,12 +10,16 @@ Two questions were asked and two answers are given:
 
 | | |
 | --- | --- |
-| **Product** | Mist 1.3.0 (`getmist.lol`) |
+| **Product** | Mist (`getmist.lol`) — versions **1.3.0** and **1.3.2** |
 | **Kind** | Windows desktop Roblox executor / script IDE, Tauri 2 + Rust + React |
-| **Artifact studied** | `Mist_1.3.0_x64-setup.exe` (5,102,608 bytes) + installed tree |
+| **Artifacts studied** | `Mist_1.3.0_x64-setup.exe` (5,102,608 bytes), `Mist_1.3.2_x64-setup.exe` (5,534,736 bytes), both installed trees |
 | **Method** | Static only. Nothing executed. No network service contacted. |
 | **Analyst** | Independent, unaffiliated |
 | **Date** | 2026-12-14 |
+
+**Latest: [1.3.2 addendum](report/v1.3.2-addendum.md)** — re-assessment of the 1.3.2 install.
+Rating unchanged (S4). See [CHANGELOG.md](CHANGELOG.md) for the delta and [RELEASE.md](RELEASE.md)
+for release notes.
 
 ---
 
@@ -41,6 +45,18 @@ Mist lands on **S4** for three independent reasons, each scored in
 3. A loopback agent bridge exposes `execute_file`, `screenshot_roblox_window` and `import_accounts_file` behind a **static bearer token stored in plaintext**.
 
 None of those is evidence of malice. All three are real risk.
+
+### What 1.3.2 changed
+
+| | |
+| --- | --- |
+| ↑ | Installer now readable; identified as the `boot.exe` quarantined in 1.3.0. sha256 `789E0BAE…` |
+| ↑ | Runtime download caught in flight — `RobloxPlayerBeta.dll.*.partial`, 27 MB of 59 MB |
+| ↓ | PE timestamps randomised (2014, 2039, 2065, 2093) |
+| ↓ | MCP bearer token **identical after a full reinstall** |
+| ↓ | 1.3.2 executor payload never finished downloading — the installed DLL is still 1.3.0's |
+
+The full breakdown is in [report/v1.3.2-addendum.md](report/v1.3.2-addendum.md).
 
 ---
 

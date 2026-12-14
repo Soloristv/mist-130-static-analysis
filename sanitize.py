@@ -111,6 +111,17 @@ def main() -> None:
         )
         print(f"scrubbed evidence/{name}")
 
+    # Every Markdown document under the tree, except UPLOAD.md's shell examples
+    # (they use $env:USERNAME, not literals, so they are safe to scrub too).
+    for path in sorted(HERE.rglob("*.md")):
+        if path.name == "full-report.md":
+            continue  # already written above
+        before = path.read_text(encoding="utf-8")
+        after = sanitize_text(before, rules)
+        if after != before:
+            path.write_text(after, encoding="utf-8")
+            print(f"scrubbed {path.relative_to(HERE)}")
+
     leftovers = [
         tok for tok in (USER, MACHINE) if tok and len(tok) > 2 and tok in TARGET.read_text(encoding="utf-8")
     ]
